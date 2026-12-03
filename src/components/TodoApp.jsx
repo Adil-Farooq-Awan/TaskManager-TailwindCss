@@ -13,7 +13,7 @@ const TodoApp = () => {
 
   //filter state
   const [filter, setFilter] = useMyState("all");
-  const [search, setSearch] = useMyState("search");
+  const [search, setSearch] = useMyState("");
 
   let message = "";
 
@@ -60,19 +60,20 @@ const TodoApp = () => {
   }
 
   //Filter & Search
-  /* const filteredTodo = todo.filter((task) => {
+  const filteredTodo = todo.filter((task) => {
     const matchesFilter =     
     filter === "all" ||
-    (filter === "completed" && todo.completed) ||
-    (filter === "active" && !todo.completed);
+    (filter === "completed" && task.completed) ||
+    (filter === "active" && !task.completed);
 
       const matchesSearch =
-    todo.text.toLowerCase().includes(search.toLowerCase());
+    task.text
+    .toLowerCase()
+    .includes(search.trim().toLowerCase());
 
     return matchesFilter && matchesSearch;
 
-  });*/
-
+  });
 
   //set message
   const activeTodo = todo.filter(item => !todo.completed).length;
@@ -92,12 +93,10 @@ const TodoApp = () => {
 
   }  
 
-
-
   return (
     <div className="p-2">
-       <TodoForm addTodo={addTodo} search={search} setSearch={setSearch} />
-       <TodoList todo={todo} delTodo={delTodo} message={message} 
+       <TodoForm addTodo={addTodo} setFilter={setFilter} search={search} setSearch={setSearch} />
+       <TodoList todo={filteredTodo} delTodo={delTodo} message={message} 
         editingId={editingId} setEditingId={setEditingId} 
         editText={editText} setEditText={setEditText}
         startEdit={startEdit} saveEdit={saveEdit} cancelEdit={cancelEdit} toggleTodo={toggleTodo} 

@@ -75,8 +75,21 @@ const TodoApp = () => {
 
   });
 
+  //drag-n-drop
+    function handleDragEnd(result) {
+  if (!result.destination) return;
+    else if (filter !== "all" && search !== "") return;
+
+  const items = Array.from(todo);
+  const [movedItem] = items.splice(result.source.index, 1);
+
+  items.splice(result.destination.index, 0, movedItem);
+
+  setTodo(items);
+  }
+
   //set message
-  const activeTodo = todo.filter(item => !todo.completed).length;
+  const activeTodo = todo.filter(item => !item.completed).length;
   if (filter === "all") {
     
     todo.length === activeTodo ? (
@@ -100,7 +113,7 @@ const TodoApp = () => {
         editingId={editingId} setEditingId={setEditingId} 
         editText={editText} setEditText={setEditText}
         startEdit={startEdit} saveEdit={saveEdit} cancelEdit={cancelEdit} toggleTodo={toggleTodo} 
-        />
+       />
     </div>
   );
 };

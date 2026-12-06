@@ -61,13 +61,15 @@ const TodoForm = ({addTodo, setFilter, search, setSearch}) => {
         onClick={()=>setIsClicked(!isClicked)} >
         <span>三 Filter         ▼</span>
       </div>
-      {isClicked && <Filter setFilter={setFilter} setSearch={setSearch} />}
+      {isClicked && <Filter 
+        setFilter={setFilter} setSearch={setSearch} isClicked={isClicked} setIsClicked={setIsClicked} />
+      }
     </div>  
   
     {/** Section 03  */}
     <div className="flex justify-between items-start gap-0.5">
       <div className="rounded-xl border border-blue-500 rounded p-2">
-        <label>🔍</label>
+        <label className="mr-2">🔍</label>
         <input
           type="text"
           role="text-box"

@@ -76,17 +76,41 @@ const TodoApp = () => {
   });
 
   //drag-n-drop
-    function handleDragEnd(result) {
-  if (!result.destination) return;
-    else if (filter !== "all" && search !== "") return;
+  
+  function handleDragEnd({ source, destination }) {
+  // 1. If dropped outside the list, do nothing
+    if (!destination) return;
 
-  const items = Array.from(todo);
-  const [movedItem] = items.splice(result.source.index, 1);
+  // 2. If dropped in the same position, do nothing
+    if (source.index === destination.index) return;
 
-  items.splice(result.destination.index, 0, movedItem);
+  // 3. Copy the currently visible tasks
+    const reorderedVisible = [...filteredTodo];
 
-  setTodo(items);
+  // 4. Move the dragged task inside the visible list
+    const [movedTask] = reorderedVisible.splice(source.index, 1);
+
+    reorderedVisible.splice(destination.index, 0, movedTask);
+
+  // 5. Remember which tasks are currently visible
+    const visibleIds = new Set(filteredTodo.map(task => task.id));
+
+  // 6. Replace only visible task positions in the original list
+    let visibleIndex = 0;
+
+    const updatedTodo = todo.map(task => {
+      if (visibleIds.has(task.id)) {
+        return reorderedVisible[visibleIndex++];
+      }
+
+    // Hidden tasks stay in their original positions
+      return task;
+  });
+
+  // 7. Save the updated original list
+    setTodo(() => updatedTodo);
   }
+
 
   //set message
   const activeTodo = todo.filter(item => !item.completed).length;
@@ -112,7 +136,8 @@ const TodoApp = () => {
        <TodoList todo={filteredTodo} delTodo={delTodo} message={message} 
         editingId={editingId} setEditingId={setEditingId} 
         editText={editText} setEditText={setEditText}
-        startEdit={startEdit} saveEdit={saveEdit} cancelEdit={cancelEdit} toggleTodo={toggleTodo} 
+        startEdit={startEdit} saveEdit={saveEdit} cancelEdit={cancelEdit} toggleTodo={toggleTodo}
+        handleDragEnd={handleDragEnd} 
        />
     </div>
   );

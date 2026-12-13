@@ -21,14 +21,27 @@ const Todo = ({
     <Draggable
       draggableId={String(todo.id)}
       index={index}
+      isDragDisabled={Boolean(editingId)}
     >
-      {(provided) => (
+      {(provided, snapshot) => (
         <li
           ref={provided.innerRef}
           {...provided.draggableProps}
-          {...provided.dragHandleProps}
-          className="flex justify-between w-sm p-1 bg-gray-100 rounded-xl mt-2"
+           className={`flex justify-between w-sm p-1 rounded-xl mt-2 transition-all duration-200 
+            ${snapshot.isDragging
+            ? "bg-blue-100 shadow-lg scale-105 opacity-90"
+            : "bg-gray-100"
+            }`}
         >
+          <span
+            type="button"
+            {...provided.dragHandleProps}
+            className="cursor-grab active:cursor-grabbing px-2 text-gray-500"
+            aria-label={`Drag task: ${todo.text}`}
+            >
+            ⠿
+          </span>
+
           {editingId === todo.id ? (
             <input
               value={editText}

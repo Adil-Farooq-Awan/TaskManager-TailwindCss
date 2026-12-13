@@ -2,7 +2,12 @@ import useMyState from "../hooks/useMyState";
 import useAutoFocus from "../hooks/useAutoFocus";
 import Filter from "./Filter";
 
-const TodoForm = ({addTodo, setFilter, search, setSearch}) => {
+const TodoForm = ({
+   addTodo, 
+   setFilter, 
+   search, 
+   setSearch
+  }) => {
   const [text, setText] = useMyState("");
   const [sText, setSText] = useMyState("");
   const inputRef = useAutoFocus(null);

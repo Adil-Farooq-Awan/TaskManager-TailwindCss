@@ -114,21 +114,15 @@ const TodoApp = () => {
 
   //set message
   const activeTodo = todo.filter(item => !item.completed).length;
+  const completedTodo = todo.length - activeTodo;
+  
   if (filter === "all") {
-    
-    todo.length === activeTodo ? (
-    message = `${todo.length} Total Tasks | All Pending | ${todo.length - activeTodo} Completed`) : (
-    message = `${todo.length} Total Tasks | ${activeTodo} Pending | ${todo.length - activeTodo} Completed` )
-
-  } else if (filter === "completed" && todo.length - activeTodo !== 0) {
-
-    message = `${todo.length - activeTodo} Tasks Completed`;
-
-  } else if (filter === "active" && activeTodo !== 0) {
-
-    message = `${activeTodo} Tasks Pending`;
-
-  }  
+    message = `${todo.length} Total Todos | ${activeTodo} Pending | ${completedTodo} Completed`;
+  } else if (filter === "active") {
+    message = `${activeTodo} Todos Pending`;
+  } else if (filter === "completed") {
+    message = `${completedTodo} Todos Completed`;
+  }
 
   return (
     <div className="p-2">
@@ -137,7 +131,7 @@ const TodoApp = () => {
         editingId={editingId} setEditingId={setEditingId} 
         editText={editText} setEditText={setEditText}
         startEdit={startEdit} saveEdit={saveEdit} cancelEdit={cancelEdit} toggleTodo={toggleTodo}
-        handleDragEnd={handleDragEnd} 
+        handleDragEnd={handleDragEnd} filter={filter} search={search} allTodoCount={todo.length} 
        />
     </div>
   );

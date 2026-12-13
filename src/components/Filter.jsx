@@ -1,6 +1,11 @@
 import useMyState from "../hooks/useMyState";
 
-const Filter = ({setFilter, setSearch, isClicked, setIsClicked}) => {
+const Filter = ({
+     setFilter, 
+     setSearch, 
+     isClicked, 
+     setIsClicked
+    }) => {
     const [fValue, setFValue] = useMyState(["all", "completed", "active"]);
 
     return (

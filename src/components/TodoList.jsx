@@ -14,20 +14,27 @@ const TodoList = ({
   saveEdit,
   cancelEdit,
   toggleTodo,
-  handleDragEnd
+  handleDragEnd,
+  filter,
+  search,
+  allTodoCount,
 }) => {
 
   return (
     <>
       <DragDropContext onDragEnd={handleDragEnd}>
         <Droppable droppableId="todoList">
-          {(provided) => (
+          {(provided, snapshot) => (
             <ul
               ref={provided.innerRef}
               {...provided.droppableProps}
-              className="flex flex-col items-start mt-1 w-sm bg-gray-200 rounded"
+              className={`rounded-xl p-2 transition-colors duration-200 ${
+              snapshot.isDraggingOver
+              ? "bg-blue-50 border-2 border-blue-300"
+              : "bg-transparent border-2 border-transparent"
+              }`}
             >
-              {todo.length > 0 ? (
+              {todo.length > 0 && (
                 todo.map((item, index) => (
                   <Todo
                     key={item.id}
@@ -44,25 +51,24 @@ const TodoList = ({
                     toggleTodo={toggleTodo}
                   />
                 ))
-              ) : (
-                <p className="text-lg text-gray-500 font-semibold mt-2">
-                  No todos yet. Add one 👆
-                </p>
               )}
 
               {provided.placeholder}
-
-              {todo.length === 1 && (
+              
+              { todo.length === 0 && (
                 <p className="text-lg text-gray-500 font-semibold mt-2">
-                  You have {todo.length} Todo
-                </p>
-              )}
-
-              {todo.length > 1 && (
-                <p className="text-lg text-gray-500 font-semibold mt-2">
-                  You have {todo.length} Todos... Keep it up
-                </p>
-              )}
+                  {allTodoCount === 0
+                    ? "No todos yet. Add your first task! 👆"
+                    : search.trim()
+                    ? "No tasks match your search. Try another 🔍 keyword!"
+                    : filter === "active"
+                    ? "No pending tasks. Well done! 🎉"
+                    : filter === "completed"
+                    ? "No completed tasks yet. Keep going! 💪"
+                    : "No tasks found."
+                  }
+                </p>) 
+              }
             </ul>
           )}
         </Droppable>

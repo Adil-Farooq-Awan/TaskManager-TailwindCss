@@ -28,7 +28,7 @@ const TodoList = ({
             <ul
               ref={provided.innerRef}
               {...provided.droppableProps}
-              className={`rounded-xl p-2 transition-colors duration-200 ${
+              className={`w-sm w-fit min-w-72 rounded-xl p-2 transition-colors duration-200 ${
               snapshot.isDraggingOver
               ? "bg-blue-50 border-2 border-blue-300"
               : "bg-transparent border-2 border-transparent"

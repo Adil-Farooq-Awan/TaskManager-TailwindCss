@@ -11,9 +11,9 @@ const TodoApp = () => {
   const [editingId, setEditingId] = useMyState(null);
   const [editText, setEditText] = useMyState("");
 
-  //filter state
-  const [filter, setFilter] = useMyState("all");
-  const [search, setSearch] = useMyState("");
+  //filter, search & message initialized
+  const [filter, setFilter] = useLocalStorage("Filter","all");
+  const [search, setSearch] = useLocalStorage("Search","");
 
   let message = "";
 

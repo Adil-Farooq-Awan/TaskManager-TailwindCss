@@ -35,7 +35,7 @@ const TodoForm = ({
   return(
     <>
       <h1 className="rounded bg-blue-500 text-white text-lg font-semibold text-center p-4">Todo List</h1>   
-    <div className="flex justify-between items-star0t w-full mt-2
+    <div className="flex justify-between items-start w-full mt-2
     text-lg text-gray-500 font-semibold">
     {/** Section 01  */}
       <form 

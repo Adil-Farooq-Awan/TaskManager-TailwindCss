@@ -17,6 +17,7 @@ const TodoForm = ({
     e.preventDefault();
     if (!text.trim()) return; // Prevent adding empty todos
     addTodo(text);
+    setSearch(""); // Clear search when adding a new todo
     setText("");
   };
 

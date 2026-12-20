@@ -27,9 +27,9 @@ const Todo = ({
         <li
           ref={provided.innerRef}
           {...provided.draggableProps}
-           className={`flex justify-between w-sm p-1 rounded-xl mt-2 transition-all duration-200 
+           className={`flex justify-between w-sm p-1 rounded-xl mt-2 transition-colors duration-150 
             ${snapshot.isDragging
-            ? "bg-blue-100 shadow-lg scale-105 opacity-90"
+            ? "bg-blue-100 shadow-lg opacity-90"
             : "bg-gray-100"
             }`}
         >
@@ -54,7 +54,7 @@ const Todo = ({
             />
           ) : (
             <p
-              className="p-1 text-lg semi-bold inline"
+              className="p-1 text-lg font-semibold inline"
               onClick={() => toggleTodo(todo.id)}
               style={{
                 textDecoration: todo.completed ? "line-through" : "none",

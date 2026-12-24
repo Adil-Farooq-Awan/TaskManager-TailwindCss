@@ -36,12 +36,13 @@ const TodoForm = ({
   return(
     <>
       <h1 className="rounded bg-blue-500 text-white text-lg font-semibold text-center p-4">Todo List</h1>   
-    <div className="flex justify-between items-start w-full mt-2
-    text-lg text-gray-500 font-semibold">
+    <div className="grid grid-cols-1 gap-3 mt-3
+      sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
+      sm:items-start text-lg text-gray-500 font-semibold">
     {/** Section 01  */}
       <form 
         onSubmit={handleSubmit}
-        className="flex justify-between gap-0.5"
+        className="flex w-full gap-2"
       >
       <input
         type="text"
@@ -49,7 +50,7 @@ const TodoForm = ({
         onChange={handleChange}
         ref={inputRef}
         placeholder="Add a new todo..."
-        className="focus:outline-blue-500 rounded-xl border border-blue-500 p-2 "
+        className="min-w-0 flex-1 focus:outline-blue-500 rounded-xl border border-blue-500 p-2 "
       />
       <button 
         className="disabled:bg-gray-300 disabled:text-gray-400 disabled:hover:bg-gray-400 
@@ -60,7 +61,7 @@ const TodoForm = ({
     </form>
 
     {/** Section 02  */}
-    <div>
+    <div className="relative justify-self-start sm:justify-self-center">
       <div 
         className="flex justify-between items-start gap-3 hover:bg-blue-200 hover:text-white rounded-xl p-2 
         rounded border border-blue-500"
@@ -73,8 +74,8 @@ const TodoForm = ({
     </div>  
   
     {/** Section 03  */}
-    <div className="flex justify-between items-start gap-0.5">
-      <div className="rounded-xl border border-blue-500 rounded p-2">
+    <div className="flex w-full min-w-0 gap-2 sm:justify-self-end sm:max-w-[320px]">
+      <div className="flex min-w-0 flex-1 items-center rounded-xl border border-blue-500 p-2">
         <label className="mr-2">🔍</label>
         <input
           type="text"

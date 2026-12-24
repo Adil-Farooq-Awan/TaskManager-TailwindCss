@@ -27,16 +27,15 @@ const Todo = ({
         <li
           ref={provided.innerRef}
           {...provided.draggableProps}
-           className={`flex justify-between w-sm p-1 rounded-xl mt-2 transition-colors duration-150 
+           className={`flex items-center gap-2 w-sm p-2 rounded-xl mt-2 transition-colors duration-150 
             ${snapshot.isDragging
             ? "bg-blue-100 shadow-lg opacity-90"
-            : "bg-gray-100"
+            : "bg-gray-100 hover:bg-slate-200"
             }`}
         >
           <span
-            type="button"
             {...provided.dragHandleProps}
-            className="cursor-grab active:cursor-grabbing px-2 text-gray-500"
+            className="shrink-0 cursor-grab active:cursor-grabbing px-2 text-gray-500"
             aria-label={`Drag task: ${todo.text}`}
             >
             ⠿
@@ -54,18 +53,15 @@ const Todo = ({
             />
           ) : (
             <p
-              className="p-1 text-lg font-semibold inline"
+              className={`min-w-0 flex-1 p-1 text-lg break-words cursor-pointer
+                ${todo.completed ? "text-gray-400 line-through" : "text-gray-800"}`}
               onClick={() => toggleTodo(todo.id)}
-              style={{
-                textDecoration: todo.completed ? "line-through" : "none",
-                cursor: "pointer",
-              }}
             >
               {todo.text}
             </p>
           )}
 
-          <div>
+          <div className="flex shrink-0 items-center">
             {editingId === todo.id ? (
               <button
                 onClick={() => saveEdit(todo.id)}

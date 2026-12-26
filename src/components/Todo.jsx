@@ -29,8 +29,11 @@ const Todo = ({
           {...provided.draggableProps}
            className={`flex items-center gap-2 w-sm p-2 rounded-xl mt-2 transition-colors duration-150 
             ${snapshot.isDragging
-            ? "bg-blue-100 shadow-lg opacity-90"
-            : "bg-gray-100 hover:bg-slate-200"
+              ? "bg-blue-100 shadow-lg opacity-90"
+              : "bg-gray-100 hover:bg-slate-200"
+            }
+            ${editingId === todo.id
+              && "bg-yellow-50 hover:bg-yellow-100 cursor-pointer" 
             }`}
         >
           <span
@@ -50,15 +53,24 @@ const Todo = ({
                 if (e.key === "Enter") saveEdit(todo.id);
                 else if (e.key === "Escape") cancelEdit();
               }}
+              className="min-w-0 flex-1 p-1 text-lg break-words rounded border border-blue-500 outline-none"
             />
           ) : (
-            <p
-              className={`min-w-0 flex-1 p-1 text-lg break-words cursor-pointer
+            <div className="min-w-0 flex-1 flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={todo.completed}
+                onChange={() => toggleTodo(todo.id)}
+                className="shrink-0 rounded-full cursor-pointer"
+              />
+              <p
+                className={`min-w-0 flex-1 p-1 text-lg break-words cursor-pointer
                 ${todo.completed ? "text-gray-400 line-through" : "text-gray-800"}`}
-              onClick={() => toggleTodo(todo.id)}
-            >
+                onClick={() => toggleTodo(todo.id)}
+              >
               {todo.text}
             </p>
+            </div>
           )}
 
           <div className="flex shrink-0 items-center">

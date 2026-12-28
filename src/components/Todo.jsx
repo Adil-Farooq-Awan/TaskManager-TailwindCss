@@ -28,12 +28,11 @@ const Todo = ({
           ref={provided.innerRef}
           {...provided.draggableProps}
            className={`flex items-center gap-2 w-sm p-2 rounded-xl mt-2 transition-colors duration-150 
-            ${snapshot.isDragging
+            ${editingId === todo.id
+              ? "bg-yellow-50 hover:bg-yellow-100"
+              : snapshot.isDragging
               ? "bg-blue-100 shadow-lg opacity-90"
               : "bg-gray-100 hover:bg-slate-200"
-            }
-            ${editingId === todo.id
-              && "bg-yellow-50 hover:bg-yellow-100 cursor-pointer" 
             }`}
         >
           <span
@@ -46,6 +45,7 @@ const Todo = ({
 
           {editingId === todo.id ? (
             <input
+              type="text"
               value={editText}
               ref={inputRef}
               onChange={(e) => setEditText(e.target.value)}
@@ -54,46 +54,53 @@ const Todo = ({
                 else if (e.key === "Escape") cancelEdit();
               }}
               className="min-w-0 flex-1 p-1 text-lg break-words rounded border border-blue-500 outline-none"
+              aria-label={`Editing task: ${todo.text}. Press Enter to save or Escape to cancel.`}
             />
           ) : (
-            <div className="min-w-0 flex-1 flex items-center gap-2">
+            <label className="min-w-0 flex-1 flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={todo.completed}
                 onChange={() => toggleTodo(todo.id)}
-                className="shrink-0 rounded-full cursor-pointer"
+                className="shrink-0 rounded-full"
+                aria-label={`Mark ${todo.text} as ${todo.completed ? "incomplete" : "complete"}`}
               />
-              <p
-                className={`min-w-0 flex-1 p-1 text-lg break-words cursor-pointer
-                ${todo.completed ? "text-gray-400 line-through" : "text-gray-800"}`}
-                onClick={() => toggleTodo(todo.id)}
+              <span
+                className={`min-w-0 flex-1 p-1 text-lg break-words
+                ${todo.completed 
+                  ? "text-gray-400 line-through" 
+                  : "text-gray-800"}`}
               >
               {todo.text}
-            </p>
-            </div>
+            </span>
+            </label>
           )}
 
-          <div className="flex shrink-0 items-center">
-            {editingId === todo.id ? (
-              <button
-                onClick={() => saveEdit(todo.id)}
-                className="bg-green-500 text-white rounded-xl p-1 ml-0.5 cursor-pointer"
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={editingId === todo.id 
+                ? () => saveEdit(todo.id) 
+                : () => startEdit(todo)}
+              className="shrink-0 rounded-lg bg-green-500 p-2 text-white
+                hover:bg-green-600 hover:scale-105
+                transition-all duration-150 cursor-pointer
+                disabled:opacity-40 disabled:cursor-not-allowed"
+              disabled={editingId !== null && editingId !== todo.id}
+              aria-label={editingId === todo.id ? `Save changes to ${todo.text}` : `Edit ${todo.text}`}
               >
-                🔖
+                {editingId === todo.id ? "💾" : "✏️"}
               </button>
-            ) : (
-              <button
-                onClick={() => startEdit(todo)}
-                className="bg-green-500 text-white rounded-xl p-1 ml-0.5 cursor-pointer"
-              >
-                ✏️
-              </button>
-            )}
 
             <button
+              type="button"
               onClick={() => delTodo(todo.id)}
-              className="disabled:bg-red-300 bg-red-500 text-white rounded-xl p-1 ml-0.5 cursor-pointer"
-              disabled={editingId}
+              className="shrink-0 rounded-lg bg-red-500 p-2 text-white
+                hover:bg-red-600 hover:scale-105
+                transition-all duration-150 cursor-pointer
+                disabled:opacity-40 disabled:cursor-not-allowed"
+              disabled={editingId !== null}
+              aria-label={`Delete ${todo.text}`}
             >
               🗑️
             </button>

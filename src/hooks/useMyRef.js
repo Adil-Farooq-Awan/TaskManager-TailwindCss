@@ -10,7 +10,7 @@ export default function useMyRef(initialValue = null, editingId, id ){
 
     useEffect(()=>{
     if(editingId === id){
-      inputRef.current.focus();
+      inputRef.current?.focus();
     }
   },[editingId, id]);
 

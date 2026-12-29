@@ -35,7 +35,11 @@ const TodoForm = ({
   
   return(
     <>
-      <h1 className="rounded bg-blue-500 text-white text-lg font-semibold text-center p-4">Todo List</h1>   
+      <h1 
+        type="heading"
+        className="rounded bg-blue-500 text-white text-lg font-semibold text-center p-4"
+        aria-label="Todo List Header"
+      >Todo List</h1>   
     <div className="grid grid-cols-1 gap-3 mt-3
       sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
       sm:items-start text-lg text-gray-500 font-semibold">
@@ -51,12 +55,15 @@ const TodoForm = ({
         ref={inputRef}
         placeholder="Add a new todo..."
         className="min-w-0 flex-1 focus:outline-blue-500 rounded-xl border border-blue-500 p-2 "
+
       />
       <button 
         className="disabled:bg-gray-300 disabled:text-gray-400 disabled:hover:bg-gray-400 
         disabled:hover:text-gray-200
         hover:bg-blue-200 hover:text-white rounded-xl p-2 rounded border border-blue-500"
-        disabled={!text}>Add Todo
+        disabled={!text}
+      >
+        Add Todo
       </button>  
     </form>
 

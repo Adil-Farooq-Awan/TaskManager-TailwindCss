@@ -28,7 +28,7 @@ const TodoList = ({
             <ul
               ref={provided.innerRef}
               {...provided.droppableProps}
-              className={`w-sm w-fit min-w-72 rounded-xl p-2 transition-colors duration-200 ${
+              className={`w-full max-w-2xl min-w-0 rounded-xl p-2 transition-colors duration-200 ${
               snapshot.isDraggingOver
               ? "bg-blue-50 border-2 border-blue-300"
               : "bg-transparent border-2 border-transparent"
@@ -56,7 +56,7 @@ const TodoList = ({
               {provided.placeholder}
               
               { todo.length === 0 && (
-                <p className="text-lg text-gray-500 font-semibold mt-2">
+                <li className="list-nonetext-lg text-gray-500 font-semibold mt-2">
                   {allTodoCount === 0
                     ? "No todos yet. Add your first task! 👆"
                     : search.trim()
@@ -67,7 +67,7 @@ const TodoList = ({
                     ? "No completed tasks yet. Keep going! 💪"
                     : "No tasks found."
                   }
-                </p>) 
+                </li>) 
               }
             </ul>
           )}

@@ -1,4 +1,5 @@
 
+import { MAX_TASK_LENGTH } from "../constants";
 import useMyRef from "../hooks/useMyRef";
 import { Draggable } from "@hello-pangea/dnd";
 
@@ -27,7 +28,7 @@ const Todo = ({
         <li
           ref={provided.innerRef}
           {...provided.draggableProps}
-           className={`flex items-center gap-2 w-sm p-2 rounded-xl mt-2 transition-colors duration-150 
+           className={`flex items-center gap-2 w-full min-w-0 p-2 rounded-xl mt-2 transition-colors duration-150 
             ${editingId === todo.id
               ? "bg-yellow-50 hover:bg-yellow-100"
               : snapshot.isDragging
@@ -39,6 +40,7 @@ const Todo = ({
             {...provided.dragHandleProps}
             className="shrink-0 cursor-grab active:cursor-grabbing px-2 text-gray-500"
             aria-label={`Drag task: ${todo.text}`}
+            role="button"
             >
             ⠿
           </span>
@@ -48,16 +50,18 @@ const Todo = ({
               type="text"
               value={editText}
               ref={inputRef}
+              maxLength={MAX_TASK_LENGTH}
               onChange={(e) => setEditText(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") saveEdit(todo.id);
                 else if (e.key === "Escape") cancelEdit();
               }}
-              className="min-w-0 flex-1 p-1 text-lg break-words rounded border border-blue-500 outline-none"
+              className="min-w-0 flex-1 p-1 text-lg rounded border border-blue-500 outline-none"
               aria-label={`Editing task: ${todo.text}. Press Enter to save or Escape to cancel.`}
             />
+
           ) : (
-            <label className="min-w-0 flex-1 flex items-center gap-2 cursor-pointer">
+            <label className="min-w-0 flex flex-1 items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={todo.completed}
@@ -66,7 +70,7 @@ const Todo = ({
                 aria-label={`Mark ${todo.text} as ${todo.completed ? "incomplete" : "complete"}`}
               />
               <span
-                className={`min-w-0 flex-1 p-1 text-lg break-words
+                className={`min-w-0 flex-1 p-1 text-lg break-words whitespace-normal
                 ${todo.completed 
                   ? "text-gray-400 line-through" 
                   : "text-gray-800"}`}

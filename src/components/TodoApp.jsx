@@ -127,7 +127,7 @@ const TodoApp = () => {
   return (
     <div className="min-h-screen bg-slate-50 p-4">
       <main className="mx-auto w-full max-w-5xl">
-       <TodoForm addTodo={addTodo} setFilter={setFilter} search={search} setSearch={setSearch} />
+       <TodoForm addTodo={addTodo} setFilter={setFilter} setSearch={setSearch} />
        <TodoList todo={filteredTodo} delTodo={delTodo} message={message} 
         editingId={editingId} setEditingId={setEditingId} 
         editText={editText} setEditText={setEditText}
